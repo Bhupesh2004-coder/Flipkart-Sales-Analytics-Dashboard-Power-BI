@@ -44,7 +44,10 @@ The `.pbix` file (`Flipkart_Order_Dashboard.pbix`) uses two main tables joined i
 
 1. **AOV card shows `₹121K` instead of `₹876`:** The dashboard sums the row-level `Average Price` column (`SUM(Amount / Quantity)`) across all 1,500 rows. Replace it with a proper DAX measure:
    ```dax
-      Average Price = Flipkart_details[Amount]/Flipkart_details[Quantity]
+   True AOV = DIVIDE(
+    SUM(Flipkart_details[Amount]),
+    DISTINCTCOUNT(Flipkart_orders[Order ID])
+   )
    ```
 2. **Label typo:** The quantity KPI label reads `"Total Quality"` instead of `"Total Quantity"`.
 3. **Chart heading mismatch:** The top-right bar chart is titled `"Profit by Category"` even though it plots the top 5 `Sub_Category` values.
